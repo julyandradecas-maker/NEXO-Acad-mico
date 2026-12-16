@@ -1,4 +1,4 @@
-# NEXO Académico — Plataforma de Networking Académico
+# NEXO Académico Plataforma de Networking Académico
 
 Directorio institucional para registrar, validar, buscar y consultar perfiles académicos de docentes, investigadores, estudiantes y graduados.
 
