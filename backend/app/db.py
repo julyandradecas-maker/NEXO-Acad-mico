@@ -22,9 +22,7 @@ def sin_tildes(texto: str | None) -> str | None:
 if es_sqlite:
     @event.listens_for(engine, "connect")
     def preparar_conexion(conexion, _):
-        conexion.execute("PRAGMA foreign_keys=ON")  # SQLite no valida las relaciones si no se le pide
-        # El LIKE de SQLite solo ignora mayúsculas en letras sin tilde.
-        # shortcut: función propia de SQLite; con PostgreSQL usar la extensión unaccent
+        conexion.execute("PRAGMA foreign_keys=ON")
         conexion.create_function("sin_tildes", 1, sin_tildes, deterministic=True)
 
 
