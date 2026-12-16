@@ -35,7 +35,6 @@ def seed(session: Session) -> None:
     if not session.exec(select(User).where(User.role == Role.admin)).first():
         session.add(User(email=settings.admin_email, hashed_password=hash_password(settings.admin_password),
                          role=Role.admin, is_institutional=True))
-    # Solo con el catálogo vacío: después lo administra el admin y lo que renombre o borre no debe volver al reiniciar
     if not session.exec(select(KnowledgeArea)).first():
         for name, subareas in SEED_AREAS.items():
             area = KnowledgeArea(name=name)
