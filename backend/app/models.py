@@ -97,13 +97,12 @@ class ProfileBase(SQLModel):
     country: str | None = Field(default=None, index=True)
     city: str | None = None
     institution: str | None = Field(default=None, index=True)
-    position: str | None = None  # cargo académico
-    bio: str | None = Field(default=None, max_length=1000)  # descripción visible en el perfil público
+    position: str | None = None 
+    bio: str | None = Field(default=None, max_length=1000) 
     main_area_id: int | None = Field(default=None, foreign_key="knowledgearea.id")
     keywords: list[str] = Field(default_factory=list, sa_column=Column(JSON))
     research_lines: list[str] = Field(default_factory=list, sa_column=Column(JSON))
     competencies: list[str] = Field(default_factory=list, sa_column=Column(JSON))
-    # Redes académicas
     orcid: str | None = None
     google_scholar: str | None = None
     scopus_id: str | None = None
@@ -117,7 +116,6 @@ class Profile(ProfileBase, table=True):
     photo_url: str | None = None
     status: ProfileStatus = Field(default=ProfileStatus.draft, index=True)
     updated_at: datetime = Field(default_factory=now)
-
     user: User = Relationship(back_populates="profile")
     main_area: KnowledgeArea | None = Relationship()
     subareas: list[KnowledgeArea] = Relationship(link_model=ProfileSubArea)
