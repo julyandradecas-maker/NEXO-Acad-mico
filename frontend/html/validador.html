@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@400;500&display=swap">
+    <link rel="stylesheet" href="/frontend/css/panel.css">
+    <link rel="stylesheet" href="/frontend/css/gestion.css">
+    <link rel="icon" type="image/png" href="/frontend/img/link_icon.png">
+    <title>Validación | NEXO Académico</title>
+    <script type="module" src="/frontend/js/validador.js"></script>
+</head>
+<body>
+    <header class="panel_header">
+        <a href="/index.html" class="panel_logo">
+            <img src="/frontend/img/link_icon.png" alt="">
+            <span class="panel_logo_texto">
+                <strong>Nexo</strong>
+                <span>Académico</span>
+            </span>
+        </a>
+        <div class="panel_usuario">
+            <a id="gestion_admin" href="/frontend/html/admin.html" class="gestion_menu" hidden>Administración</a>
+            <span class="panel_iniciales" aria-hidden="true"></span>
+            <span class="panel_usuario_nombre"></span>
+            <a href="/index.html" class="panel_salir">Cerrar sesión</a>
+        </div>
+    </header>
+
+    <main class="panel">
+        <section class="panel_intro">
+            <p class="panel_etiqueta">Validación académica</p>
+            <h1>Postulaciones al directorio</h1>
+            <p class="panel_intro_texto">Revisa cada solicitud, verifica sus datos y decide si se publica, si necesita ajustes o si se rechaza.</p>
+        </section>
+
+        <div class="gestion_contenido">
+            <section class="panel_tarjeta gestion_tarjeta" aria-labelledby="lista_titulo">
+                <div class="gestion_cabecera">
+                    <h2 id="lista_titulo">Solicitudes</h2>
+                    <label class="gestion_filtro">Estado
+                        <select id="validador_estado">
+                            <option value="submitted">Pendientes</option>
+                            <option value="changes_requested">Esperando ajustes</option>
+                            <option value="rejected">Rechazadas</option>
+                            <option value="approved">Publicadas</option>
+                        </select>
+                    </label>
+                </div>
+                <ul id="validador_lista" class="panel_registros"></ul>
+                <p id="validador_mensaje" class="panel_mensaje" role="alert"></p>
+            </section>
+
+            <aside class="panel_tarjeta gestion_tarjeta" aria-labelledby="avisos_titulo">
+                <h2 id="avisos_titulo">Avisos</h2>
+                <ul id="validador_avisos" class="gestion_avisos"></ul>
+                <p id="avisos_mensaje" class="panel_mensaje" role="alert"></p>
+            </aside>
+
+            <section id="validador_revision" class="panel_tarjeta gestion_tarjeta"aria-labelledby="revision_titulo" hidden>
+                <p class="panel_estado"><span class="panel_estado_punto" aria-hidden="true"></span><span id="revision_estado"></span></p>
+                <h2 id="revision_titulo" tabindex="-1"></h2>
+                <dl id="revision_datos" class="gestion_datos"></dl>
+                <a id="revision_ver" class="gestion_enlace" target="_blank" rel="noopener">Ver el perfil completo <span aria-hidden="true">↗</span></a>
+
+                <h3>Historial de la solicitud</h3>
+                <ol id="revision_historial" class="panel_historial"></ol>
+
+                <form id="revision_form" class="gestion_decision">
+                    <p id="revision_publicado" class="panel_ayuda" hidden>Este perfil ya está publicado. Si dejó de cumplir los requisitos, pide correcciones o recházalo para retirarlo del directorio.</p>
+                    <div class="panel_campo">
+                        <label for="revision_comentario">Comentario para el postulante</label>
+                        <textarea id="revision_comentario" name="comment" rows="3" maxlength="1000" placeholder="Obligatorio si pides correcciones o rechazas"></textarea>
+                    </div>
+                    <div class="gestion_botones">
+                        <button type="submit" value="approve" class="panel_boton">Aprobar y publicar</button>
+                        <button type="submit" value="request_changes" class="gestion_boton_ajustes">Solicitar correcciones</button>
+                        <button type="submit" value="reject" class="panel_boton_quitar">Rechazar</button>
+                    </div>
+                </form>
+                <p id="revision_mensaje" class="panel_mensaje" role="status"></p>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

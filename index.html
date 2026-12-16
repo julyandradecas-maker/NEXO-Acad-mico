@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="/frontend/css/index.css">
+    <link rel="icon" type="image/png" href="/frontend/img/link_icon.png">
+    <title>NEXO Académico</title>
+    <script type="module" src="/frontend/js/index.js"></script>
+</head>
+<body>
+    <header class="navegador_header">
+        <div class="navegador_logo">
+            <img src="/frontend/img/link_icon.png" alt="">
+            <div class="navegador_des">
+                <h1>Nexo</h1>
+                <p>ACADEMICO</p>
+            </div>
+        </div>
+        <div class="navegador_nav">
+            <ul class="navegador_navegacion">
+                <li class="nav_item"><a href="#inicio">Inicio</a></li>
+                <li class="nav_item"><a href="#main_comunidad">Explorar expertos</a></li>
+                <li class="nav_item"><a href="#nosotros">Nosotros</a></li>
+            </ul>
+        </div>
+        <div class="navegador_sesion">
+            <a class="navegador_login" href="/frontend/html/login.html">Iniciar sesión ➔</a>
+        </div>
+    </header>
+    <main id="inicio">
+        <div class="pagina_principal">
+            <div class="pagina_principal_texto">
+                <h3>CONOCIMIENTO QUE CONECTA</h3>
+                <h1>Encuentra a quienes están <span>transformando</span> el conocimiento</h1>
+                <p> Conectamos investigadores, docentes y expertos para impulsar ideas, proyectos y colaboraciones que trascienden fronteras</p>
+            </div>
+            <div class="pagina_principal_img">
+                <div class="foto_campus">
+                    <img src="/frontend/img/campus.png" alt="Campus universitario">
+                </div>
+            </div>
+        </div>
+    </main>
+    <section class="estadisticas">
+
+    <div class="estadistica">
+        <svg class="estadistica_icono" viewBox="0 0 24 24">
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+        </svg>
+        <div>
+            <p class="estadistica_numero"></p>
+            <p class="estadistica_texto">Perfiles verificados</p>
+        </div>
+    </div>
+
+    <div class="estadistica">
+        <svg class="estadistica_icono" viewBox="0 0 24 24">
+            <rect x="4" y="2" width="16" height="20" rx="2"/>
+            <path d="M9 22v-4h6v4"/>
+            <path d="M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/>
+        </svg>
+        <div>
+            <p class="estadistica_numero"></p>
+            <p class="estadistica_texto">Instituciones aliadas</p>
+        </div>
+    </div>
+
+    <div class="estadistica">
+        <svg class="estadistica_icono" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M2 12h20"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        </svg>
+        <div>
+            <p class="estadistica_numero"></p>
+            <p class="estadistica_texto">Países conectados</p>
+        </div>
+    </div>
+</section>
+
+<section id="main_comunidad" class="comunidad">
+    <h3>Talento Destacado</h3>
+    <br>
+    <div class="comunidad_texto">
+        <h1>Conoce a nuestra comunidad</h1>
+        <p>Explora perfiles que están liderando la investigación y la innovación en la región.</p>
+    </div>
+    <form class="pagina_principal_buscador" role="search">
+        <input type="search" name="q" placeholder="Nombre, apellido, institución o país" aria-label="Buscar por nombre, apellido, institución o país">
+        <select name="area_id" aria-label="Área de conocimiento">
+            <option value="">Todas las categorías</option>
+        </select>
+        <button type="submit">Buscar →</button>
+        <button type="button" class="buscador_limpiar">Quitar filtros</button>
+
+        <details class="buscador_avanzado">
+            <summary>Búsqueda avanzada</summary>
+            <div class="buscador_filtros">
+                <div class="buscador_campo">
+                    <label for="filtro_subarea">Subárea</label>
+                    <select id="filtro_subarea" name="subarea_id" disabled>
+                        <option value="">Elige primero un área</option>
+                    </select>
+                </div>
+                <div class="buscador_campo">
+                    <label for="filtro_nivel">Nivel académico</label>
+                    <select id="filtro_nivel" name="level">
+                        <option value="">Cualquier nivel</option>
+                        <option value="licenciatura">Licenciatura</option>
+                        <option value="especializacion">Especialización</option>
+                        <option value="maestria">Maestría</option>
+                        <option value="doctorado">Doctorado (PhD)</option>
+                        <option value="posdoctorado">Posdoctorado</option>
+                    </select>
+                </div>
+                <div class="buscador_campo">
+                    <label for="filtro_formacion">Formación académica</label>
+                    <input type="text" id="filtro_formacion" name="degree" maxlength="120" placeholder="Ej. PhD en Computación">
+                </div>
+                <div class="buscador_campo">
+                    <label for="filtro_idioma">Idioma</label>
+                    <input type="text" id="filtro_idioma" name="language" list="filtro_idiomas" maxlength="40" placeholder="Ej. Inglés">
+                    <datalist id="filtro_idiomas">
+                        <option value="Español"></option>
+                        <option value="Inglés"></option>
+                        <option value="Francés"></option>
+                        <option value="Portugués"></option>
+                        <option value="Alemán"></option>
+                        <option value="Italiano"></option>
+                        <option value="Kichwa"></option>
+                    </datalist>
+                </div>
+                <div class="buscador_campo">
+                    <label for="filtro_pais">País</label>
+                    <select id="filtro_pais" name="country">
+                        <option value="">Cualquier país</option>
+                        <option>Ecuador</option>
+                        <option>Argentina</option>
+                        <option>Bolivia</option>
+                        <option>Brasil</option>
+                        <option>Chile</option>
+                        <option>Colombia</option>
+                        <option>Costa Rica</option>
+                        <option>Cuba</option>
+                        <option>El Salvador</option>
+                        <option>España</option>
+                        <option>Estados Unidos</option>
+                        <option>Guatemala</option>
+                        <option>Honduras</option>
+                        <option>México</option>
+                        <option>Nicaragua</option>
+                        <option>Panamá</option>
+                        <option>Paraguay</option>
+                        <option>Perú</option>
+                        <option>Puerto Rico</option>
+                        <option>República Dominicana</option>
+                        <option>Uruguay</option>
+                        <option>Venezuela</option>
+                        <option>Otro</option>
+                    </select>
+                </div>
+                <div class="buscador_campo">
+                    <label for="filtro_produccion">Producción científica</label>
+                    <select id="filtro_produccion" name="publication_kind">
+                        <option value="">Cualquier tipo</option>
+                        <option value="articulo">Artículo científico</option>
+                        <option value="libro">Libro</option>
+                        <option value="capitulo_libro">Capítulo de libro</option>
+                        <option value="patente">Patente</option>
+                        <option value="proyecto">Proyecto de investigación</option>
+                        <option value="direccion_tesis">Dirección de tesis</option>
+                    </select>
+                </div>
+                <div class="buscador_campo">
+                    <label for="filtro_palabra">Palabra clave</label>
+                    <input type="text" id="filtro_palabra" name="keyword" maxlength="80" placeholder="Ej. Machine Learning">
+                </div>
+            </div>
+        </details>
+    </form>
+    <div id="comunidad_perfiles" class="comunidad_perfiles" aria-live="polite"></div>
+    <div class="comunidad_mas" hidden>
+        <span></span>
+        <button type="button" class="buscador_limpiar">Ver más perfiles</button>
+    </div>
+</section>
+
+<section id="nosotros" class="nosotros">
+    <div class="nosotros_texto">
+        <p class="nosotros_etiqueta">Una red que impulsa</p>
+        <h2>Las grandes ideas nacen cuando las personas correctas se encuentran.</h2>
+        <p class="nosotros_descripcion">Nexo Académico convierte el conocimiento individual en impacto colectivo, creando puentes entre academia, empresa y sociedad.</p>
+    </div>
+    <ol class="nosotros_beneficios">
+        <li>
+            <span aria-hidden="true">01</span>
+            <div>
+                <h3>Haz visible tu trayectoria</h3>
+                <p>Comparte tu experiencia, proyectos y publicaciones con una comunidad global.</p>
+            </div>
+        </li>
+        <li>
+            <span aria-hidden="true">02</span>
+            <div>
+                <h3>Encuentra colaboradores</h3>
+                <p>Conecta con perfiles complementarios para llevar tus ideas más lejos.</p>
+            </div>
+        </li>
+        <li>
+            <span aria-hidden="true">03</span>
+            <div>
+                <h3>Genera nuevas oportunidades</h3>
+                <p>Accede a proyectos, convocatorias y alianzas de alto impacto.</p>
+            </div>
+        </li>
+    </ol>
+</section>
+
+<footer class="pie">
+    <div class="pie_inferior">
+        <span>© 2025 Nexo Académico. Todos los derechos reservados.</span>
+        <div>
+            <a href="#">Privacidad</a>
+            <a href="#">Términos</a>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

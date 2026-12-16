@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@400;500&display=swap">
+    <link rel="stylesheet" href="/frontend/css/panel.css">
+    <link rel="icon" type="image/png" href="/frontend/img/link_icon.png">
+    <title>Mi panel | NEXO Académico</title>
+    <script type="module" src="/frontend/js/panel.js"></script>
+</head>
+<body>
+    <header class="panel_header">
+        <a href="/index.html" class="panel_logo">
+            <img src="/frontend/img/link_icon.png" alt="">
+            <span class="panel_logo_texto">
+                <strong>Nexo</strong>
+                <span>Académico</span>
+            </span>
+        </a>
+        <div class="panel_usuario">
+            <span class="panel_iniciales" aria-hidden="true"></span>
+            <span class="panel_usuario_nombre"></span>
+            <a href="/index.html" class="panel_salir">Cerrar sesión</a>
+        </div>
+    </header>
+
+    <main class="panel">
+        <section class="panel_intro">
+            <p class="panel_etiqueta">Mi espacio académico</p>
+            <h1>Hola.</h1>
+            <p class="panel_intro_texto">Desde aquí completas tu perfil y lo envías a revisión para aparecer en el directorio.</p>
+        </section>
+
+        <div class="panel_contenido">
+            <section class="panel_tarjeta panel_publicar" aria-labelledby="publicar_titulo">
+                <p class="panel_estado"><span class="panel_estado_punto" aria-hidden="true"></span><span id="panel_estado_texto">Cargando tu perfil...</span></p>
+                <h2 id="publicar_titulo">Publica tu perfil en el directorio</h2>
+                <p class="panel_texto">Cuando tu perfil esté publicado, investigadores, estudiantes y empresas podrán encontrarte por tu área, tu institución o tus palabras clave, y contactarte.</p>
+
+                <div id="panel_comentario" class="panel_comentario" hidden>
+                    <strong>Comentario del validador</strong>
+                    <p></p>
+                </div>
+
+                <h3>Antes de enviar</h3>
+                <ul class="panel_requisitos">
+                    <li class="panel_pendiente" data-campo="first_name"><span class="panel_oculto">Pendiente:</span> Nombres y apellidos</li>
+                    <li class="panel_pendiente" data-campo="institution"><span class="panel_oculto">Pendiente:</span> Institución</li>
+                    <li class="panel_pendiente" data-campo="country"><span class="panel_oculto">Pendiente:</span> País</li>
+                    <li class="panel_pendiente" data-campo="main_area_id"><span class="panel_oculto">Pendiente:</span> Área principal de conocimiento</li>
+                    <li class="panel_pendiente" data-campo="photo_url"><span class="panel_oculto">Pendiente:</span> Foto de perfil <small>Recomendado</small></li>
+                </ul>
+
+                <form id="panel_form" class="panel_completar" hidden>
+                    <h3>Completa lo que falta</h3>
+                    <div class="panel_campos">
+                        <div class="panel_campo">
+                            <label for="institucion">Institución</label>
+                            <input type="text" id="institucion" name="institution" placeholder="Universidad o centro" autocomplete="organization" required>
+                        </div>
+                        <div class="panel_campo">
+                            <label for="pais">País</label>
+                            <select id="pais" name="country" required>
+                                <option value="">Selecciona tu país</option>
+                                <option>Ecuador</option>
+                                <option>Argentina</option>
+                                <option>Bolivia</option>
+                                <option>Brasil</option>
+                                <option>Chile</option>
+                                <option>Colombia</option>
+                                <option>Costa Rica</option>
+                                <option>Cuba</option>
+                                <option>El Salvador</option>
+                                <option>España</option>
+                                <option>Estados Unidos</option>
+                                <option>Guatemala</option>
+                                <option>Honduras</option>
+                                <option>México</option>
+                                <option>Nicaragua</option>
+                                <option>Panamá</option>
+                                <option>Paraguay</option>
+                                <option>Perú</option>
+                                <option>Puerto Rico</option>
+                                <option>República Dominicana</option>
+                                <option>Uruguay</option>
+                                <option>Venezuela</option>
+                                <option>Otro</option>
+                            </select>
+                        </div>
+                        <div class="panel_campo">
+                            <label for="area">Área principal de conocimiento</label>
+                            <select id="area" name="main_area_id" required>
+                                <option value="">Selecciona tu área</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+
+                <h3>Qué pasa después</h3>
+                <ol class="panel_pasos">
+                    <li><strong>Envías tu solicitud</strong> Un validador académico recibe el aviso.</li>
+                    <li><strong>La revisan</strong> Verifica tus datos y la aprueba, la rechaza o te pide ajustes.</li>
+                    <li><strong>Se publica</strong> Ya aprobada, aparece en el directorio y te pueden contactar.</li>
+                </ol>
+
+                <div id="panel_historial_bloque" hidden>
+                    <h3>Historial de tu solicitud</h3>
+                    <ol id="panel_historial" class="panel_historial"></ol>
+                </div>
+
+                <p id="panel_mensaje" class="panel_mensaje" role="alert"></p>
+
+                <div class="panel_pie">
+                    <p>Un validador académico revisará tu perfil antes de publicarlo.</p>
+                    <button type="submit" form="panel_form" class="panel_boton" hidden>Enviar a revisión <span aria-hidden="true">→</span></button>
+                    <button type="button" id="panel_quitar" class="panel_boton_quitar" hidden>Quitar del directorio</button>
+                    <a id="panel_ver" class="panel_boton" hidden>Ver mi perfil público <span aria-hidden="true">→</span></a>
+                </div>
+            </section>
+
+            <aside class="panel_tarjeta panel_resumen" aria-labelledby="resumen_titulo">
+                <p id="resumen_titulo" class="panel_resumen_etiqueta">Así te verán los demás</p>
+                <div class="panel_avatar" aria-hidden="true"></div>
+                <label class="panel_foto">
+                    <span id="panel_foto_texto">Añadir foto</span>
+                    <input type="file" accept="image/png, image/jpeg, image/webp">
+                </label>
+                <p id="panel_foto_mensaje" class="panel_mensaje" role="alert"></p>
+                <p class="panel_resumen_nombre"></p>
+                <p class="panel_resumen_cargo"></p>
+                <p class="panel_resumen_bio" hidden></p>
+
+                <hr>
+
+                <p class="panel_resumen_institucion">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <rect x="4" y="2" width="16" height="20" rx="2"/>
+                        <path d="M9 22v-4h6v4"/>
+                        <path d="M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/>
+                    </svg>
+                    <span id="panel_resumen_lugar"></span>
+                </p>
+
+                <ul class="panel_etiquetas"></ul>
+            </aside>
+            <section class="panel_tarjeta panel_editar" aria-labelledby="editar_titulo">
+                <h2 id="editar_titulo">Editar mi perfil</h2>
+                <p class="panel_texto">Actualiza tus datos, tus áreas de conocimiento y tus redes académicas. Todo aparece en tu perfil público.</p>
+
+                <form id="panel_editar_form" class="panel_campos">
+                    <h3 class="panel_subtitulo">Información personal</h3>
+                    <div class="panel_campo">
+                        <label for="editar_nombres">Nombres</label>
+                        <input type="text" id="editar_nombres" name="first_name" autocomplete="given-name" maxlength="80" pattern=".*\S.*" title="Escribe tu nombre" required>
+                    </div>
+                    <div class="panel_campo">
+                        <label for="editar_apellidos">Apellidos</label>
+                        <input type="text" id="editar_apellidos" name="last_name" autocomplete="family-name" maxlength="80" pattern=".*\S.*" title="Escribe tu apellido" required>
+                    </div>
+                    <div class="panel_campo panel_campo_completo">
+                        <label for="editar_cargo">Cargo académico</label>
+                        <input type="text" id="editar_cargo" name="position" maxlength="120" placeholder="Ej. Investigadora en Inteligencia Artificial" autocomplete="organization-title">
+                    </div>
+                    <div class="panel_campo panel_campo_completo">
+                        <label for="editar_institucion">Institución</label>
+                        <input type="text" id="editar_institucion" name="institution" maxlength="120" placeholder="Universidad o centro" autocomplete="organization" pattern=".*\S.*" title="Escribe tu institución" required>
+                    </div>
+                    <div class="panel_campo">
+                        <label for="editar_pais">País</label>
+                        <select id="editar_pais" name="country" required></select>
+                    </div>
+                    <div class="panel_campo">
+                        <label for="editar_ciudad">Ciudad</label>
+                        <input type="text" id="editar_ciudad" name="city" maxlength="80" placeholder="Ej. Quito" autocomplete="address-level2">
+                    </div>
+                    <div class="panel_campo panel_campo_completo">
+                        <label for="editar_descripcion">Biografía profesional</label>
+                        <textarea id="editar_descripcion" name="bio" rows="5" maxlength="1000" placeholder="Ej. Investigo cómo la inteligencia artificial puede apoyar el diagnóstico médico y busco colaborar con hospitales y universidades." aria-describedby="editar_descripcion_ayuda"></textarea>
+                        <p id="editar_descripcion_ayuda" class="panel_ayuda">Aparece en tu perfil público, junto al botón de contacto. Máximo 1000 caracteres.</p>
+                    </div>
+
+                    <h3 class="panel_subtitulo">Áreas de conocimiento</h3>
+                    <div class="panel_campo panel_campo_completo">
+                        <label for="editar_area">Área principal</label>
+                        <select id="editar_area" name="main_area_id" required>
+                            <option value="">Selecciona tu área</option>
+                        </select>
+                    </div>
+                    <fieldset class="panel_campo panel_campo_completo panel_subareas">
+                        <legend>Subáreas</legend>
+                        <div id="editar_subareas" class="panel_checks"></div>
+                    </fieldset>
+                    <p id="editar_listas_ayuda" class="panel_ayuda panel_campo_completo">En los tres campos siguientes, escribe un elemento por línea.</p>
+                    <div class="panel_campo panel_campo_completo">
+                        <label for="editar_palabras">Palabras clave</label>
+                        <textarea id="editar_palabras" name="keywords" rows="3" maxlength="1000" placeholder="Ej. IA responsable" aria-describedby="editar_listas_ayuda"></textarea>
+                    </div>
+                    <div class="panel_campo panel_campo_completo">
+                        <label for="editar_lineas">Líneas de investigación</label>
+                        <textarea id="editar_lineas" name="research_lines" rows="3" maxlength="1000" placeholder="Ej. IA aplicada al diagnóstico médico" aria-describedby="editar_listas_ayuda"></textarea>
+                    </div>
+                    <div class="panel_campo panel_campo_completo">
+                        <label for="editar_competencias">Competencias y certificaciones</label>
+                        <textarea id="editar_competencias" name="competencies" rows="3" maxlength="1000" placeholder="Ej. AWS Certified Machine Learning" aria-describedby="editar_listas_ayuda"></textarea>
+                    </div>
+
+                    <h3 class="panel_subtitulo">Redes académicas</h3>
+                    <div class="panel_campo">
+                        <label for="editar_orcid">ORCID</label>
+                        <input type="text" id="editar_orcid" name="orcid" maxlength="80" placeholder="Ej. 0000-0002-1825-0097">
+                    </div>
+                    <div class="panel_campo">
+                        <label for="editar_scopus">Scopus Author ID</label>
+                        <input type="text" id="editar_scopus" name="scopus_id" maxlength="80" placeholder="Ej. 57190000000">
+                    </div>
+                    <div class="panel_campo panel_campo_completo">
+                        <label for="editar_scholar">Google Scholar</label>
+                        <input type="url" id="editar_scholar" name="google_scholar" maxlength="300" placeholder="https://scholar.google.com/citations?user=...">
+                    </div>
+                    <div class="panel_campo">
+                        <label for="editar_researchgate">ResearchGate</label>
+                        <input type="url" id="editar_researchgate" name="researchgate" maxlength="300" placeholder="https://www.researchgate.net/profile/...">
+                    </div>
+                    <div class="panel_campo">
+                        <label for="editar_linkedin">LinkedIn</label>
+                        <input type="url" id="editar_linkedin" name="linkedin" maxlength="300" placeholder="https://www.linkedin.com/in/...">
+                    </div>
+
+                    <div class="panel_editar_pie panel_campo_completo">
+                        <p id="panel_editar_mensaje" class="panel_mensaje" role="status"></p>
+                        <button type="submit" class="panel_boton">Guardar cambios</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="panel_tarjeta panel_idiomas" aria-labelledby="idiomas_titulo">
+                <h2 id="idiomas_titulo">Mis idiomas</h2>
+                <p class="panel_texto">Indica qué idiomas manejas y tu nivel en cada uno. Aparecen en tu tarjeta del directorio y en tu perfil público.</p>
+
+                <ul id="panel_idiomas_lista" class="panel_idiomas_lista"></ul>
+
+                <form id="panel_idioma_form" class="panel_idioma_form">
+                    <h3>Agregar un idioma</h3>
+                    <div class="panel_idioma_campos">
+                        <div class="panel_campo">
+                            <label for="idioma_nombre">Idioma</label>
+                            <input type="text" id="idioma_nombre" name="language" list="idiomas_sugeridos" maxlength="40" pattern=".*\S.*" title="Escribe el idioma" placeholder="Ej. Inglés" required>
+                        </div>
+                        <div class="panel_campo">
+                            <label for="idioma_lectura">Lectura</label>
+                            <select id="idioma_lectura" name="reading">
+                                <option value="basico">Básico</option>
+                                <option value="intermedio">Intermedio</option>
+                                <option value="avanzado">Avanzado</option>
+                                <option value="nativo">Nativo</option>
+                            </select>
+                        </div>
+                        <div class="panel_campo">
+                            <label for="idioma_escritura">Escritura</label>
+                            <select id="idioma_escritura" name="writing">
+                                <option value="basico">Básico</option>
+                                <option value="intermedio">Intermedio</option>
+                                <option value="avanzado">Avanzado</option>
+                                <option value="nativo">Nativo</option>
+                            </select>
+                        </div>
+                        <div class="panel_campo">
+                            <label for="idioma_conversacion">Conversación</label>
+                            <select id="idioma_conversacion" name="speaking">
+                                <option value="basico">Básico</option>
+                                <option value="intermedio">Intermedio</option>
+                                <option value="avanzado">Avanzado</option>
+                                <option value="nativo">Nativo</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="panel_editar_pie">
+                        <p id="panel_idiomas_mensaje" class="panel_mensaje" role="status"></p>
+                        <button type="submit" class="panel_boton">Agregar idioma</button>
+                    </div>
+                </form>
+
+                <datalist id="idiomas_sugeridos">
+                    <option value="Español"></option>
+                    <option value="Inglés"></option>
+                    <option value="Francés"></option>
+                    <option value="Portugués"></option>
+                    <option value="Alemán"></option>
+                    <option value="Italiano"></option>
+                    <option value="Kichwa"></option>
+                    <option value="Chino mandarín"></option>
+                </datalist>
+            </section>
+
+            <section class="panel_tarjeta panel_seccion" aria-labelledby="formacion_titulo">
+                <h2 id="formacion_titulo">Formación académica</h2>
+                <p class="panel_texto">Registra tus títulos. Aparecen en tu perfil público y ayudan a que te encuentren por nivel académico.</p>
+
+                <ul id="panel_formacion_lista" class="panel_registros"></ul>
+
+                <form id="panel_formacion_form" class="panel_campos">
+                    <h3 class="panel_subtitulo">Agregar un título</h3>
+                    <div class="panel_campo panel_campo_completo">
+                        <label for="formacion_titulo_obtenido">Título obtenido</label>
+                        <input type="text" id="formacion_titulo_obtenido" name="degree_title" maxlength="160" placeholder="Ej. PhD en Ciencias de la Computación" pattern=".*\S.*" title="Escribe el título" required>
+                    </div>
+                    <div class="panel_campo">
+                        <label for="formacion_nivel">Nivel académico</label>
+                        <select id="formacion_nivel" name="level" required>
+                            <option value="">Selecciona el nivel</option>
+                            <option value="licenciatura">Licenciatura</option>
+                            <option value="especializacion">Especialización</option>
+                            <option value="maestria">Maestría</option>
+                            <option value="doctorado">Doctorado (PhD)</option>
+                            <option value="posdoctorado">Posdoctorado</option>
+                        </select>
+                    </div>
+                    <div class="panel_campo">
+                        <label for="formacion_universidad">Universidad</label>
+                        <input type="text" id="formacion_universidad" name="university" maxlength="160" placeholder="Ej. Universidad de Chile" pattern=".*\S.*" title="Escribe la universidad" required>
+                    </div>
+                    <div class="panel_campo">
+                        <label for="formacion_pais">País</label>
+                        <select id="formacion_pais" name="country"></select>
+                    </div>
+                    <div class="panel_campo">
+                        <label for="formacion_anio">Año de graduación</label>
+                        <input type="number" id="formacion_anio" name="graduation_year" min="1900" max="2100" placeholder="Ej. 2019">
+                    </div>
+                    <div class="panel_campo panel_campo_completo">
+                        <label for="formacion_area">Área de conocimiento</label>
+                        <input type="text" id="formacion_area" name="knowledge_area" maxlength="120" placeholder="Ej. Inteligencia Artificial">
+                    </div>
+                    <div class="panel_editar_pie panel_campo_completo">
+                        <p id="panel_formacion_mensaje" class="panel_mensaje" role="status"></p>
+                        <div class="panel_botones">
+                            <button type="button" class="panel_cancelar" hidden>Cancelar</button>
+                            <button type="submit" class="panel_boton">Agregar título</button>
+                        </div>
+                    </div>
+                </form>
+            </section>
+
+            <section class="panel_tarjeta panel_seccion" aria-labelledby="produccion_titulo">
+                <h2 id="produccion_titulo">Producción científica</h2>
+                <p class="panel_texto">Artículos, libros, capítulos de libro, patentes, proyectos de investigación y tesis que dirigiste.</p>
+
+                <ul id="panel_produccion_lista" class="panel_registros"></ul>
+
+                <form id="panel_produccion_form" class="panel_campos">
+                    <h3 class="panel_subtitulo">Agregar producción</h3>
+                    <div class="panel_campo">
+                        <label for="produccion_tipo">Tipo</label>
+                        <select id="produccion_tipo" name="kind" required>
+                            <option value="">Selecciona el tipo</option>
+                            <option value="articulo">Artículo científico</option>
+                            <option value="libro">Libro</option>
+                            <option value="capitulo_libro">Capítulo de libro</option>
+                            <option value="patente">Patente</option>
+                            <option value="proyecto">Proyecto de investigación</option>
+                            <option value="direccion_tesis">Dirección de tesis</option>
+                        </select>
+                    </div>
+                    <div class="panel_campo">
+                        <label for="produccion_anio">Año</label>
+                        <input type="number" id="produccion_anio" name="year" min="1900" max="2100" placeholder="Ej. 2023">
+                    </div>
+                    <div class="panel_campo panel_campo_completo">
+                        <label for="produccion_nombre">Título</label>
+                        <input type="text" id="produccion_nombre" name="title" maxlength="250" placeholder="Ej. Deep learning para diagnóstico temprano" pattern=".*\S.*" title="Escribe el título" required>
+                    </div>
+                    <div class="panel_campo">
+                        <label for="produccion_medio">Revista, editorial u organismo</label>
+                        <input type="text" id="produccion_medio" name="venue" maxlength="160" placeholder="Ej. IEEE Access">
+                    </div>
+                    <div class="panel_campo">
+                        <label for="produccion_enlace">Enlace</label>
+                        <input type="url" id="produccion_enlace" name="url" maxlength="300" placeholder="https://doi.org/...">
+                    </div>
+                    <div class="panel_editar_pie panel_campo_completo">
+                        <p id="panel_produccion_mensaje" class="panel_mensaje" role="status"></p>
+                        <div class="panel_botones">
+                            <button type="button" class="panel_cancelar" hidden>Cancelar</button>
+                            <button type="submit" class="panel_boton">Agregar producción</button>
+                        </div>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,7 @@
+fastapi[standard]
+sqlmodel
+python-multipart
+email-validator
+bcrypt
+pyjwt
+pydantic-settings

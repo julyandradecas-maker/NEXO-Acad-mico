@@ -1,0 +1,568 @@
+*{
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: "DM Sans", sans-serif;
+    background:
+        radial-gradient(circle at 100% 0%, rgba(168, 237, 227, 0.5), transparent 34%),
+        radial-gradient(circle at 0% 100%, rgba(212, 168, 90, 0.16), transparent 30%),
+        linear-gradient(180deg, #edf6f3 0%, #f4f6f5 60%);
+    color: #0b1f33;
+}
+
+.registro_header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 56px;
+    background-color: #fafbfa;
+    border-bottom: 1px solid #e3e8ee;
+}
+
+.registro_logo{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #0b1f33;
+}
+
+.registro_logo img{
+    width: 40px;
+    height: 40px;
+}
+
+.registro_logo_texto{
+    display: flex;
+    flex-direction: column;
+}
+
+.registro_logo_texto strong{
+    font-size: 17px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.registro_logo_texto span{
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #0C8077;
+}
+
+.registro_volver{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #0b1f33;
+    text-decoration: none;
+}
+
+.registro_volver:hover{
+    color: #0C8077;
+}
+
+.registro{
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 64px 24px 80px;
+}
+
+.registro_etiqueta{
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #0C8077;
+}
+
+.registro_etiqueta::before{
+    content: "";
+    width: 36px;
+    height: 2px;
+    background-color: #d4a85a;
+}
+
+.registro_intro{
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    padding: 52px 56px;
+    border-radius: 24px;
+    background: linear-gradient(120deg, #0b1f33 0%, #0e3346 55%, #0C8077 130%);
+    color: white;
+    box-shadow: 0 24px 50px -30px rgba(11, 31, 51, 0.7);
+}
+
+.registro_intro::before,
+.registro_intro::after{
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.registro_intro::before{
+    width: 420px;
+    height: 420px;
+    top: -210px;
+    right: -110px;
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(168, 237, 227, 0.22);
+}
+
+.registro_intro::after{
+    width: 220px;
+    height: 220px;
+    right: 180px;
+    bottom: -150px;
+    border: 26px solid rgba(212, 168, 90, 0.14);
+}
+
+.registro_intro .registro_etiqueta{
+    color: #7fd8cf;
+}
+
+.registro_intro h1{
+    margin-top: 24px;
+    max-width: 620px;
+    font-family: "Manrope", sans-serif;
+    font-weight: 500;
+    font-size: clamp(36px, 5vw, 56px);
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+}
+
+.registro_intro_texto{
+    margin-top: 22px;
+    max-width: 640px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #c3d1db;
+}
+
+.registro_contenido{
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: 1fr 310px;
+    gap: 26px;
+    align-items: start;
+}
+
+.registro_tarjeta{
+    background: linear-gradient(90deg, #0C8077, #5cc6b7 55%, #d4a85a) top / 100% 4px no-repeat border-box, white;
+    border: 1px solid #e3e8ee;
+    border-top-color: transparent;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px -20px rgba(11, 31, 51, 0.25);
+}
+
+.registro_form{
+    padding: 32px 36px;
+}
+
+.registro_seccion + .registro_seccion{
+    margin-top: 44px;
+}
+
+.registro_seccion_cabecera{
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding-bottom: 22px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid #e3e8ee;
+}
+
+.registro_numero{
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background-color: #e6f3f1;
+    color: #0C8077;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.registro_seccion_cabecera h2{
+    font-family: "Manrope", sans-serif;
+    font-weight: 500;
+    font-size: 21px;
+    letter-spacing: -0.02em;
+}
+
+.registro_seccion_cabecera p{
+    margin-top: 6px;
+    font-size: 12px;
+    color: #4f7a77;
+}
+
+.registro_campos{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 18px;
+}
+
+.registro_campo{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.registro_completo{
+    grid-column: 1 / -1;
+}
+
+.registro_campo label{
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.registro_campo input,
+.registro_campo select{
+    height: 50px;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 15px;
+    color: #0b1f33;
+    background-color: white;
+    border: 1px solid #d5dde5;
+    border-radius: 10px;
+}
+
+.registro_campo textarea{
+    padding: 14px 16px;
+    font: inherit;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #0b1f33;
+    background-color: white;
+    border: 1px solid #d5dde5;
+    border-radius: 10px;
+    resize: vertical;
+}
+
+.registro_campo input::placeholder,
+.registro_campo textarea::placeholder{
+    color: #6b7280;
+}
+
+.registro_campo input:focus,
+.registro_campo select:focus,
+.registro_campo textarea:focus{
+    border-color: #0C8077;
+    outline: 2px solid #0C8077;
+    outline-offset: 0;
+}
+
+.registro_ayuda{
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.registro_pie{
+    margin-top: 36px;
+    padding-top: 24px;
+    border-top: 1px solid #e3e8ee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.registro_pie p{
+    font-size: 11px;
+    color: #6b7280;
+}
+
+.registro_boton{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 52px;
+    padding: 0 22px;
+    border: none;
+    border-radius: 10px;
+    background-color: #0C8077;
+    color: white;
+    font: inherit;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 14px 24px -12px rgba(12, 128, 119, 0.7);
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.registro_boton:hover{
+    background-color: #095F58;
+    transform: translateY(-2px);
+}
+
+.registro_vista{
+    position: sticky;
+    top: 24px;
+    padding: 36px 26px 26px;
+    text-align: center;
+}
+
+.registro_vista_etiqueta{
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #0C8077;
+}
+
+.registro_avatar{
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100px;
+    height: 100px;
+    margin: 30px auto 0;
+    border-radius: 50%;
+    background-color: #e6efed;
+}
+
+.registro_vista svg{
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.registro_avatar svg{
+    width: 32px;
+    height: 32px;
+    color: #5b6675;
+}
+
+.registro_foto{
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 5px 12px;
+    border-radius: 999px;
+    background-color: #0C8077;
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.registro_foto:hover{
+    background-color: #095F58;
+}
+
+.registro_foto input{
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    overflow: hidden;
+}
+
+.registro_foto:focus-within{
+    outline: 2px solid #0C8077;
+    outline-offset: 2px;
+}
+
+.registro_vista_nombre{
+    margin-top: 26px;
+    font-family: "Manrope", sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+}
+
+.registro_vista_cargo{
+    margin-top: 6px;
+    font-size: 12px;
+    color: #4f7a77;
+}
+
+.registro_vista hr{
+    margin: 20px 0;
+    border: none;
+    border-top: 1px solid #e3e8ee;
+}
+
+.registro_vista_institucion{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #5b6675;
+}
+
+.registro_vista_institucion svg{
+    width: 16px;
+    height: 16px;
+}
+
+.registro_etiquetas{
+    list-style: none;
+    padding: 0;
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+}
+
+.registro_etiquetas li{
+    padding: 6px 8px;
+    border-radius: 6px;
+    background-color: #eef3f2;
+    font-size: 10px;
+    color: #5b6675;
+}
+
+.registro_consejo{
+    margin-top: 24px;
+    display: flex;
+    gap: 10px;
+    padding: 16px;
+    border-radius: 12px;
+    background-color: #fdf5e6;
+    text-align: left;
+}
+
+.registro_consejo svg{
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    margin-top: 2px;
+    color: #c08a2e;
+}
+
+.registro_consejo strong{
+    font-size: 11px;
+}
+
+.registro_consejo p{
+    margin-top: 4px;
+    font-size: 11px;
+    line-height: 1.5;
+    color: #5b6675;
+}
+
+.registro_boton:focus-visible,
+.registro_volver:focus-visible,
+.registro_logo:focus-visible{
+    outline: 2px solid #0C8077;
+    outline-offset: 3px;
+}
+
+@media (min-width: 1440px){
+    .registro_intro{
+        padding: 60px 72px;
+    }
+}
+
+@media (max-width: 1200px){
+    .registro_header{
+        padding: 16px 32px;
+    }
+
+    .registro_contenido{
+        grid-template-columns: minmax(0, 1fr) 280px;
+    }
+}
+
+@media (max-width: 900px){
+    .registro_header{
+        padding: 14px 16px;
+    }
+
+    .registro{
+        padding: 40px 16px 56px;
+    }
+
+    .registro_contenido{
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .registro_vista{
+        position: static;
+    }
+
+    .registro_intro{
+        padding: 40px 36px;
+    }
+}
+
+@media (max-width: 600px){
+    .registro_intro{
+        padding: 32px 24px;
+        border-radius: 20px;
+    }
+
+    .registro_form{
+        padding: 24px 18px;
+    }
+
+    .registro_campos{
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .registro_pie{
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px){
+    .registro{
+        padding: 28px 12px 44px;
+    }
+
+    .registro_intro{
+        padding: 28px 20px;
+    }
+
+    .registro_intro h1{
+        font-size: 30px;
+    }
+
+    .registro_intro::after{
+        display: none;
+    }
+
+    .registro_form{
+        padding: 22px 14px;
+    }
+}
+
+.registro_mensaje{
+    font-size: 13px;
+    color: #b42318;
+}
+
+.registro_mensaje:not(:empty){
+    margin-top: 28px;
+}
+
+.registro_boton:disabled{
+    opacity: 0.6;
+    cursor: wait;
+}

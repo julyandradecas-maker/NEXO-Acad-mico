@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@400;500&display=swap">
+    <link rel="stylesheet" href="/frontend/css/panel.css">
+    <link rel="stylesheet" href="/frontend/css/gestion.css">
+    <link rel="icon" type="image/png" href="/frontend/img/link_icon.png">
+    <title>Administración | NEXO Académico</title>
+    <script type="module" src="/frontend/js/admin.js"></script>
+</head>
+<body>
+    <header class="panel_header">
+        <a href="/index.html" class="panel_logo">
+            <img src="/frontend/img/link_icon.png" alt="">
+            <span class="panel_logo_texto">
+                <strong>Nexo</strong>
+                <span>Académico</span>
+            </span>
+        </a>
+        <div class="panel_usuario">
+            <a href="/frontend/html/validador.html" class="gestion_menu">Postulaciones</a>
+            <span class="panel_iniciales" aria-hidden="true"></span>
+            <span class="panel_usuario_nombre"></span>
+            <a href="/index.html" class="panel_salir">Cerrar sesión</a>
+        </div>
+    </header>
+
+    <main class="panel">
+        <section class="panel_intro">
+            <p class="panel_etiqueta">Administración</p>
+            <h1>Panel de administración</h1>
+            <p class="panel_intro_texto">Consulta los reportes del directorio, crea cuentas, asigna permisos y mantén el catálogo de áreas de conocimiento.</p>
+            <p id="admin_mensaje" class="panel_mensaje" role="alert"></p>
+        </section>
+
+        <!-- Barra fija con atajos a cada sección de esta página larga -->
+        <nav class="gestion_secciones" aria-label="Secciones del panel">
+            <ul>
+                <li><a href="#seccion_reportes">Reportes</a></li>
+                <li><a href="#seccion_perfiles">Perfiles</a></li>
+                <li><a href="#seccion_usuarios">Usuarios</a></li>
+                <li><a href="#seccion_areas">Áreas</a></li>
+                <li><a href="#seccion_actividad">Actividad</a></li>
+            </ul>
+        </nav>
+
+        <div class="gestion_contenido">
+            <section id="seccion_reportes" class="panel_tarjeta gestion_tarjeta gestion_ancho" aria-labelledby="reportes_titulo">
+                <div class="gestion_cabecera">
+                    <h2 id="reportes_titulo">Reportes</h2>
+                    <a href="/frontend/html/validador.html" class="gestion_menu">Revisar y aprobar postulaciones <span aria-hidden="true">→</span></a>
+                </div>
+                <div id="admin_reportes" class="gestion_reportes"></div>
+            </section>
+
+            <section id="seccion_perfiles" class="panel_tarjeta gestion_tarjeta gestion_ancho" aria-labelledby="perfiles_titulo">
+                <div class="gestion_cabecera">
+                    <h2 id="perfiles_titulo">Perfiles y solicitudes</h2>
+                    <label class="gestion_filtro">Estado
+                        <select id="admin_perfiles_estado">
+                            <option value="submitted">Pendientes de revisión</option>
+                            <option value="changes_requested">Esperando ajustes</option>
+                            <option value="rejected">Rechazados</option>
+                            <option value="approved">Publicados</option>
+                            <option value="draft">Borradores</option>
+                        </select>
+                    </label>
+                </div>
+                <ul id="admin_perfiles" class="panel_registros"></ul>
+                <p id="admin_perfiles_mensaje" class="panel_mensaje" role="alert"></p>
+            </section>
+
+            <section id="seccion_usuarios" class="panel_tarjeta gestion_tarjeta gestion_ancho" aria-labelledby="usuarios_titulo">
+                <h2 id="usuarios_titulo">Usuarios y permisos</h2>
+
+                <form id="admin_usuario_form" class="gestion_form">
+                    <h3>Crear usuario</h3>
+                    <div class="panel_campos gestion_campos">
+                        <div class="panel_campo">
+                            <label for="usuario_correo">Correo</label>
+                            <input type="email" id="usuario_correo" name="email" autocomplete="off" required>
+                        </div>
+                        <div class="panel_campo">
+                            <label for="usuario_clave">Contraseña inicial</label>
+                            <input type="password" id="usuario_clave" name="password" minlength="8" maxlength="72" autocomplete="new-password" required>
+                        </div>
+                        <div class="panel_campo">
+                            <label for="usuario_rol">Rol</label>
+                            <select id="usuario_rol" name="role">
+                                <option value="member">Miembro</option>
+                                <option value="validator">Validador académico</option>
+                                <option value="admin">Administrador</option>
+                            </select>
+                        </div>
+                        <div class="panel_campo" data-miembro>
+                            <label for="usuario_nombres">Nombres</label>
+                            <input type="text" id="usuario_nombres" name="first_name" required>
+                        </div>
+                        <div class="panel_campo" data-miembro>
+                            <label for="usuario_apellidos">Apellidos</label>
+                            <input type="text" id="usuario_apellidos" name="last_name" required>
+                        </div>
+                        <div class="panel_campo" data-miembro>
+                            <label for="usuario_tipo">Tipo de miembro</label>
+                            <select id="usuario_tipo" name="member_type">
+                                <option value="docente">Docente</option>
+                                <option value="investigador">Investigador/a</option>
+                                <option value="estudiante">Estudiante</option>
+                                <option value="graduado">Graduado/a</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="panel_boton">Crear usuario</button>
+                    <p id="admin_usuario_mensaje" class="panel_mensaje" role="status"></p>
+                </form>
+
+                <h3>Cuentas registradas</h3>
+                <div class="gestion_tabla_caja">
+                    <table class="gestion_tabla">
+                        <thead>
+                            <tr><th scope="col">Correo</th><th scope="col">Rol</th><th scope="col">Activa</th><th scope="col">Creada</th><th scope="col">Contraseña</th></tr>
+                        </thead>
+                        <tbody id="admin_usuarios"></tbody>
+                    </table>
+                </div>
+                <p id="admin_usuarios_mensaje" class="panel_mensaje" role="status"></p>
+            </section>
+
+            <section id="seccion_areas" class="panel_tarjeta gestion_tarjeta gestion_ancho" aria-labelledby="areas_titulo">
+                <h2 id="areas_titulo">Áreas de conocimiento</h2>
+
+                <form id="admin_area_form" class="gestion_form">
+                    <h3>Agregar al catálogo</h3>
+                    <div class="panel_campos gestion_area_form">
+                        <div class="panel_campo">
+                            <label for="area_nombre">Nombre</label>
+                            <input type="text" id="area_nombre" maxlength="120" required>
+                        </div>
+                        <div class="panel_campo">
+                            <label for="area_padre">Pertenece a</label>
+                            <select id="area_padre"></select>
+                        </div>
+                        <button type="submit" class="panel_boton">Agregar</button>
+                    </div>
+                    <p id="admin_areas_mensaje" class="panel_mensaje" role="status"></p>
+                </form>
+
+                <div id="admin_areas" class="gestion_areas"></div>
+            </section>
+
+            <section id="seccion_actividad" class="panel_tarjeta gestion_tarjeta gestion_ancho" aria-labelledby="auditoria_titulo">
+                <h2 id="auditoria_titulo">Actividad reciente</h2>
+                <p class="panel_ayuda">Las últimas 30 operaciones registradas en la auditoría: quién hizo qué y cuándo.</p>
+                <div class="gestion_tabla_caja">
+                    <table class="gestion_tabla">
+                        <thead>
+                            <tr><th scope="col">Fecha</th><th scope="col">Usuario</th><th scope="col">Acción</th><th scope="col">Sobre</th></tr>
+                        </thead>
+                        <tbody id="admin_auditoria"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

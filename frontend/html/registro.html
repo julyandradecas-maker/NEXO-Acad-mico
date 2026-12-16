@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@400;500&display=swap">
+    <link rel="stylesheet" href="/frontend/css/registro.css">
+    <link rel="icon" type="image/png" href="/frontend/img/link_icon.png">
+    <title>Crear perfil | NEXO Académico</title>
+    <script type="module" src="/frontend/js/registro.js"></script>
+</head>
+<body>
+    <header class="registro_header">
+        <a href="/index.html" class="registro_logo">
+            <img src="/frontend/img/link_icon.png" alt="">
+            <span class="registro_logo_texto">
+                <strong>Nexo</strong>
+                <span>Académico</span>
+            </span>
+        </a>
+        <a href="/index.html" class="registro_volver"><span aria-hidden="true">←</span> Volver al directorio</a>
+    </header>
+
+    <main class="registro">
+        <section class="registro_intro">
+            <p class="registro_etiqueta">Crea tu perfil</p>
+            <h1>Haz visible tu trayectoria académica.</h1>
+            <p class="registro_intro_texto">Completa la información esencial para empezar a conectar con investigadores, instituciones y proyectos.</p>
+        </section>
+
+        <div class="registro_contenido">
+            <form id="registro_form" class="registro_tarjeta registro_form" method="post">
+
+                <section class="registro_seccion" aria-labelledby="seccion_personal">
+                    <div class="registro_seccion_cabecera">
+                        <span class="registro_numero" aria-hidden="true">01</span>
+                        <div>
+                            <h2 id="seccion_personal">Información personal</h2>
+                            <p>Cuéntanos quién eres y cómo podemos presentarte.</p>
+                        </div>
+                    </div>
+
+                    <div class="registro_campos">
+                        <div class="registro_campo">
+                            <label for="nombres">Nombres</label>
+                            <input type="text" id="nombres" name="first_name" placeholder="Ej. Elena" autocomplete="given-name" required>
+                        </div>
+
+                        <div class="registro_campo">
+                            <label for="apellidos">Apellidos</label>
+                            <input type="text" id="apellidos" name="last_name" placeholder="Ej. Vargas" autocomplete="family-name" required>
+                        </div>
+
+                        <div class="registro_campo registro_completo">
+                            <label for="tipo">Tipo de perfil</label>
+                            <select id="tipo" name="member_type" required>
+                                <option value="">Selecciona una opción</option>
+                                <option value="docente">Docente</option>
+                                <option value="investigador">Investigador o investigadora</option>
+                                <option value="estudiante">Estudiante</option>
+                                <option value="graduado">Graduado o graduada</option>
+                            </select>
+                        </div>
+
+                        <div class="registro_campo registro_completo">
+                            <label for="cargo">Cargo o rol actual</label>
+                            <input type="text" id="cargo" name="position" placeholder="Ej. Investigadora en Inteligencia Artificial" autocomplete="organization-title">
+                        </div>
+
+                        <div class="registro_campo registro_completo">
+                            <label for="descripcion">Descripción</label>
+                            <textarea id="descripcion" name="bio" rows="4" maxlength="1000" placeholder="Cuéntale a la comunidad qué haces, en qué investigas o en qué puedes colaborar." aria-describedby="descripcion_ayuda"></textarea>
+                            <p id="descripcion_ayuda" class="registro_ayuda">Aparecerá en tu perfil público, junto al botón de contacto. Máximo 1000 caracteres.</p>
+                        </div>
+
+                        <div class="registro_campo">
+                            <label for="institucion">Institución</label>
+                            <input type="text" id="institucion" name="institution" placeholder="Universidad o centro" autocomplete="organization" required>
+                        </div>
+
+                        <div class="registro_campo">
+                            <label for="pais">País</label>
+                            <select id="pais" name="country" required>
+                                <option value="">Selecciona tu país</option>
+                                <option>Ecuador</option>
+                                <option>Argentina</option>
+                                <option>Bolivia</option>
+                                <option>Brasil</option>
+                                <option>Chile</option>
+                                <option>Colombia</option>
+                                <option>Costa Rica</option>
+                                <option>Cuba</option>
+                                <option>El Salvador</option>
+                                <option>España</option>
+                                <option>Estados Unidos</option>
+                                <option>Guatemala</option>
+                                <option>Honduras</option>
+                                <option>México</option>
+                                <option>Nicaragua</option>
+                                <option>Panamá</option>
+                                <option>Paraguay</option>
+                                <option>Perú</option>
+                                <option>Puerto Rico</option>
+                                <option>República Dominicana</option>
+                                <option>Uruguay</option>
+                                <option>Venezuela</option>
+                                <option>Otro</option>
+                            </select>
+                        </div>
+
+                        <div class="registro_campo registro_completo">
+                            <label for="area">Área principal de conocimiento</label>
+                            <select id="area" name="main_area" required>
+                                <option value="">Selecciona tu área</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="registro_seccion" aria-labelledby="seccion_acceso">
+                    <div class="registro_seccion_cabecera">
+                        <span class="registro_numero" aria-hidden="true">02</span>
+                        <div>
+                            <h2 id="seccion_acceso">Datos de acceso</h2>
+                            <p>Con estos datos iniciarás sesión en Nexo.</p>
+                        </div>
+                    </div>
+
+                    <div class="registro_campos">
+                        <div class="registro_campo">
+                            <label for="correo">Correo institucional</label>
+                            <input type="email" id="correo" name="email" placeholder="nombre@universidad.edu" autocomplete="email" required>
+                        </div>
+
+                        <div class="registro_campo">
+                            <label for="contrasena">Contraseña</label>
+                            <input type="password" id="contrasena" name="password" placeholder="Crea una contraseña" autocomplete="new-password" minlength="8" maxlength="72" aria-describedby="contrasena_ayuda" required>
+                            <p id="contrasena_ayuda" class="registro_ayuda">Usa al menos 8 caracteres.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <p id="registro_mensaje" class="registro_mensaje" role="alert"></p>
+
+                <div class="registro_pie">
+                    <p>Podrás completar publicaciones y proyectos más adelante.</p>
+                    <button type="submit" class="registro_boton">Crear mi perfil <span aria-hidden="true">→</span></button>
+                </div>
+            </form>
+
+            <aside class="registro_tarjeta registro_vista" aria-labelledby="vista_titulo">
+                <p id="vista_titulo" class="registro_vista_etiqueta">Vista previa de tu perfil</p>
+
+                <div class="registro_avatar">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                    </svg>
+                    <label class="registro_foto">
+                        Añadir foto
+                        <input type="file" name="foto" accept="image/png, image/jpeg, image/webp" form="registro_form">
+                    </label>
+                </div>
+
+                <p class="registro_vista_nombre">Tu nombre aparecerá aquí</p>
+                <p class="registro_vista_cargo">Tu cargo o especialidad</p>
+
+                <hr>
+
+                <p class="registro_vista_institucion">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <rect x="4" y="2" width="16" height="20" rx="2"/>
+                        <path d="M9 22v-4h6v4"/>
+                        <path d="M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/>
+                    </svg>
+                    Tu institución
+                </p>
+
+                <ul class="registro_etiquetas">
+                    <li>Área de conocimiento</li>
+                    <li>Especialidad</li>
+                </ul>
+
+                <div class="registro_consejo">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>
+                        <path d="M20 3v4M22 5h-4"/>
+                    </svg>
+                    <div>
+                        <strong>Consejo para destacar</strong>
+                        <p>Los perfiles con foto y especialidades completas reciben más oportunidades de conexión.</p>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+</body>
+</html>

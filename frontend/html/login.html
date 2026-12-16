@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@400;500&display=swap">
+    <link rel="stylesheet" href="/frontend/css/login.css">
+    <link rel="icon" type="image/png" href="/frontend/img/link_icon.png">
+    <title>Iniciar sesión | NEXO Académico</title>
+    <script type="module" src="/frontend/js/login.js"></script>
+</head>
+<body>
+    <main class="login">
+        <section class="login_marca" aria-labelledby="marca_titulo">
+            <p class="login_marca_etiqueta">Comunidad académica</p>
+            <h2 id="marca_titulo">Vuelve a conectar con el conocimiento.</h2>
+            <p class="login_marca_texto">Accede a tu perfil, actualiza tu trayectoria y descubre nuevas oportunidades de colaboración.</p>
+
+            <figure class="login_testimonio">
+                <blockquote>“Nexo nos permitió encontrar el equipo interdisciplinario que nuestro proyecto necesitaba.”</blockquote>
+                <figcaption>
+                    <strong>Dra. Lucía Mendoza</strong>
+                    <span>Universidad del Pacífico</span>
+                </figcaption>
+            </figure>
+        </section>
+
+        <section class="login_panel">
+            <div class="login_contenido">
+                <p class="login_etiqueta">Bienvenido de nuevo</p>
+                <h1>Inicia sesión en Nexo</h1>
+                <p class="login_subtitulo">Ingresa tus datos para continuar a tu espacio académico.</p>
+
+                <form class="login_form" method="post">
+                    <div class="login_campo">
+                        <label for="correo">Correo institucional</label>
+                        <input type="email" id="correo" name="username" placeholder="nombre@universidad.edu" autocomplete="email" required>
+                    </div>
+
+                    <div class="login_campo">
+                        <div class="login_fila">
+                            <label for="contrasena">Contraseña</label>
+                            <button type="button" class="login_enlace" aria-expanded="false" aria-controls="login_olvido">¿La olvidaste?</button>
+                        </div>
+                        <input type="password" id="contrasena" name="password" placeholder="Ingresa tu contraseña" autocomplete="current-password" required>
+                        <p id="login_olvido" class="login_olvido" hidden>Escribe al administrador de NEXO desde tu correo registrado: te asignará una contraseña nueva para que vuelvas a entrar.</p>
+                    </div>
+
+                    <label class="login_recordar">
+                        <input type="checkbox" name="recordar">
+                        Mantener mi sesión iniciada
+                    </label>
+
+                    <p id="login_mensaje" class="login_mensaje" role="alert"></p>
+
+                    <button type="submit" class="login_boton">Iniciar sesión <span aria-hidden="true">→</span></button>
+                </form>
+
+                <p class="login_separador">¿Aún no formas parte de Nexo?</p>
+                <a href="/frontend/html/registro.html" class="login_boton_secundario">Crear mi perfil académico</a>
+
+            </div>
+        </section>
+    </main>
+</body>
+</html>
